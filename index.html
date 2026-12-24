@@ -1,14 +1,121 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title></title>
+  <title>Working • Gema Corp</title>
+  <meta name="description" content="Gema Corp — Sitio en construcción.">
+  <style>
+    :root {
+      --blue-top: #1e3a8a;
+      --blue-bottom: #0b1a4a;
+      --white: #ffffff;
+      --soft: rgba(255, 255, 255, .82);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background-image: url("assets/images/background.png");
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      max-width: 420px;
+    }
+
+    .helmet {
+      width: 140px;
+      height: 140px;
+      animation: float 2.6s ease-in-out infinite;
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: .3px;
+    }
+
+    .dots {
+      display: inline-block;
+      width: 1.2em;
+      text-align: left;
+      animation: dots 1.4s steps(4, end) infinite;
+      overflow: hidden;
+      vertical-align: bottom;
+    }
+
+    p {
+      font-size: 14px;
+      color: var(--soft);
+      line-height: 1.6;
+    }
+
+    .bar {
+      width: 220px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .18);
+      overflow: hidden;
+    }
+
+    .bar::after {
+      content: "";
+      display: block;
+      width: 40%;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--white);
+      animation: slide 1.3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes dots {
+      0%   { width: 0; }
+      100% { width: 1.2em; }
+    }
+
+    @keyframes slide {
+      0%   { transform: translateX(-100%); }
+      100% { transform: translateX(350%); }
+    }
+  </style>
 </head>
-
 <body>
-  <p>My GitHub Page</p>
-</body>
+  <main class="container">
 
+    <!-- Casco blanco (SVG inline) -->
+    <svg class="helmet" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <!-- Cúpula -->
+      <path d="M18 68C18 38 36 20 60 20C84 20 102 38 102 68H18Z" fill="#FFFFFF"/>
+      <!-- Brillos suaves -->
+      <path d="M34 62C34 44 45 31 60 31C64 31 68 32 71 34C55 36 44 47 42 62H34Z" fill="#E5ECFF" opacity="0.85"/>
+      <!-- Visera / ala frontal -->
+      <path d="M12 68H108C110 68 112 70 112 73C112 77 109 80 105 80H15C11 80 8 77 8 73C8 70 10 68 12 68Z" fill="#F1F5FF"/>
+      <!-- Banda central -->
+      <rect x="56" y="20" width="8" height="48" rx="4" fill="#DCE6FF"/>
+    </svg>
+
+    <h1>Trabajando<span class="dots">...</span></h1>
+    <p>Estamos preparando todo para ti.<br>Gema Corp — vuelve en un momento.</p>
+
+    <div class="bar" aria-hidden="true"></div>
+  </main>
+</body>
 </html>
